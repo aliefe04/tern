@@ -1976,6 +1976,7 @@ pub fn boot(args: &[String], mode: Mode) -> Result<Tern, String> {
 	#[cfg(not(hosts))]
 	if !headless {
 		ios_launch(&mut app);
+		super::share_logs::clear();
 	}
 	#[cfg(target_os = "macos")]
 	if let Some(relocation) = relocation {
